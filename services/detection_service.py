@@ -1,0 +1,8 @@
+EVENT_LEVELS = {
+    'LOGIN_SUCCESS': 'NORMAL', 'PAGE_ACCESS': 'NORMAL',
+    'LOGIN_FAILED': 'WARNING', 'ACCESS_DENIED': 'WARNING',
+    'BRUTE_FORCE_SUSPECTED': 'DANGER', 'ATTACK_SUSPECTED': 'DANGER'
+}
+
+def classify(event_type):
+    return EVENT_LEVELS[event_type]
