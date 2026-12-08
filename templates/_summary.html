@@ -1,0 +1,1 @@
+<section class="cards">{% for key,label in [('total','전체 로그'),('NORMAL','정상'),('WARNING','주의'),('DANGER','위험')] %}<article class="card"><span>{{ label }}</span><strong id="stat-{{ key }}" class="{{ key }}">{{ summary[key] }}</strong></article>{% endfor %}</section>
