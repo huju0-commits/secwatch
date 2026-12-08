@@ -7,15 +7,15 @@ function drawTrend(data) {
     const max = Math.max(1, ...data.map(x => x.count));
     for (let i = 0; i <= 4; i++) {
         const y = 15 + i * 48;
-        ctx.strokeStyle = '#34465b'; ctx.beginPath(); ctx.moveTo(42,y); ctx.lineTo(w-10,y); ctx.stroke();
-        ctx.fillStyle = '#aab9c9'; ctx.fillText(Math.round(max*(4-i)/4), 4,y+4);
+        ctx.strokeStyle = '#dddddd'; ctx.beginPath(); ctx.moveTo(42,y); ctx.lineTo(w-10,y); ctx.stroke();
+        ctx.fillStyle = '#666666'; ctx.fillText(Math.round(max*(4-i)/4), 4,y+4);
     }
     if (!data.length) {ctx.fillText('로그를 생성하면 그래프가 표시됩니다.', 65,110); return;}
     const step = (w-60)/data.length;
     data.forEach((item,i) => {
         const x = 48+i*step, bar = item.count/max*192;
-        ctx.fillStyle = '#45c8b6'; ctx.fillRect(x,207-bar,Math.max(3,step*0.65),bar);
-        ctx.fillStyle = '#aab9c9'; ctx.fillText(item.time.slice(-5),x,226);
+        ctx.fillStyle = '#222222'; ctx.fillRect(x,207-bar,Math.max(3,step*0.65),bar);
+        ctx.fillStyle = '#666666'; ctx.fillText(item.time.slice(-5),x,226);
     });
 }
 function updateTable(logs) {

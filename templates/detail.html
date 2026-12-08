@@ -1,1 +1,57 @@
-{% extends 'base.html' %}{% block content %}<h1>로그 #{{ log.id }}</h1><section class="panel"><dl>{% for key,label in [('timestamp','발생 시간'),('ip_address','IP 주소'),('username','사용자'),('event_type','이벤트'),('risk_level','위험도'),('description','설명')] %}<dt>{{ label }}</dt><dd>{{ log[key] or '없음' }}</dd>{% endfor %}</dl><a href="{{ url_for('logs') }}">목록으로 돌아가기</a></section>{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>로그 #{{ log.id }}</h1>
+
+<section class="panel">
+
+    <dl>
+
+        <dt>발생 시간</dt>
+        <dd>{{ log.timestamp }}</dd>
+
+        <dt>IP 주소</dt>
+        <dd>{{ log.ip_address }}</dd>
+
+        <dt>사용자</dt>
+        <dd>{{ log.username }}</dd>
+
+        <dt>이벤트</dt>
+        <dd>{{ log.event_type }}</dd>
+
+        <dt>위험도</dt>
+        <dd>
+            <span class="badge {{ log.risk_level }}">
+                {{ log.risk_level }}
+            </span>
+        </dd>
+
+        <dt>설명</dt>
+        <dd>{{ log.description or '없음' }}</dd>
+
+    </dl>
+
+    <hr>
+
+    <a href="{{ url_for('edit_log', log_id=log.id) }}"
+       style="display:inline-block;
+              background:#197a71;
+              color:white;
+              padding:10px 20px;
+              border-radius:5px;
+              text-decoration:none;">
+        로그 수정
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('logs') }}">
+        목록으로 돌아가기
+    </a>
+
+</section>
+
+{% endblock %}
+
