@@ -46,3 +46,35 @@ def build_trend(logs):
         minute = log['timestamp'][:16]
         counts[minute] = counts.get(minute, 0) + 1
     return [{'time': t, 'count': n} for t,n in sorted(counts.items())[-12:]]
+
+
+def update_log(log_id, ip_address, username,
+               event_type, description):
+    conn = get_db_connection()
+
+    try:
+        cursor = conn.execute(
+            """
+            UPDATE security_logs
+            SET ip_address = ?,
+                username = ?,
+                event_type = ?,
+                risk_level = ?,
+                description = ?
+            WHERE id = ?
+            """,
+            (
+                ip_address,
+                username,
+                event_type,
+                classify(event_type),
+                description,
+                log_id
+            )
+        )
+
+        conn.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        conn.close()

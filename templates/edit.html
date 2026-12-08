@@ -1,0 +1,63 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>보안 로그 수정 #{{ log.id }}</h1>
+
+<section class="panel">
+
+    <form method="post"
+          action="{{ url_for('edit_log', log_id=log.id) }}">
+
+        <label>IP 주소
+            <input name="ip_address"
+                   value="{{ log.ip_address }}"
+                   required>
+        </label>
+
+        <label>사용자
+            <input name="username"
+                   value="{{ log.username }}"
+                   maxlength="50"
+                   required>
+        </label>
+
+        <label>이벤트
+
+            <select name="event_type">
+
+                {% for event in events %}
+
+                <option value="{{ event }}"
+                    {% if event == log.event_type %}
+                        selected
+                    {% endif %}>
+
+                    {{ event }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+        <label>상세 설명
+            <input name="description"
+                   value="{{ log.description or '' }}"
+                   maxlength="300">
+        </label>
+
+        <button type="submit">수정 완료</button>
+
+        <a href="{{ url_for('log_detail', log_id=log.id) }}">
+            취소
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

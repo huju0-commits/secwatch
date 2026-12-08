@@ -1,3 +1,4 @@
+from services.log_service import update_log
 import os
 from ipaddress import ip_address
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, abort
@@ -67,6 +68,68 @@ def api_logs():
 @app.route('/settings')
 def settings():
     return render_template('settings.html', events=EVENT_LEVELS)
+
+
+@app.route('/logs/<int:log_id>/edit',
+           methods=['GET', 'POST'])
+def edit_log(log_id):
+
+    record = next(
+        (log for log in get_logs()
+         if log['id'] == log_id),
+        None
+    )
+
+    if record is None:
+        abort(404)
+
+    if request.method == 'POST':
+        username = request.form.get(
+            'username', '').strip()
+
+        address = request.form.get(
+            'ip_address', '').strip()
+
+        event = request.form.get(
+            'event_type', '')
+
+        description = request.form.get(
+            'description', '').strip()
+
+        try:
+            ip_address(address)
+
+            if (not username
+                or len(username) > 50
+                or event not in EVENT_LEVELS
+                or len(description) > 300):
+                raise ValueError
+
+        except ValueError:
+            flash('입력값을 확인하세요.', 'error')
+
+            return redirect(
+                url_for('edit_log', log_id=log_id)
+            )
+
+        if not update_log(
+            log_id, address, username,
+            event, description
+        ):
+            abort(404)
+
+        flash('로그를 수정했습니다.', 'success')
+
+        return redirect(
+            url_for('log_detail', log_id=log_id)
+        )
+
+    return render_template(
+        'edit.html',
+        log=record,
+        events=EVENT_LEVELS
+    )
+
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
