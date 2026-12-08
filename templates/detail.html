@@ -47,6 +47,21 @@
 
     <br><br>
 
+    <form method="post"
+      action="{{ url_for('remove_log', log_id=log.id) }}"
+      onsubmit="return confirm('로그를 삭제하시겠습니까?');"
+      style="display:inline-block;">
+
+    <button type="submit"
+            style="background:#111111;
+                   color:white;
+                   padding:10px 20px;
+                   border-radius:5px;">
+        로그 삭제
+    </button>
+
+</form>
+
     <a href="{{ url_for('logs') }}">
         목록으로 돌아가기
     </a>

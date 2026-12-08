@@ -1,3 +1,4 @@
+from services.log_service import delete_log
 from services.log_service import update_log
 import os
 from ipaddress import ip_address
@@ -129,6 +130,17 @@ def edit_log(log_id):
         log=record,
         events=EVENT_LEVELS
     )
+
+@app.route('/logs/<int:log_id>/delete',
+           methods=['POST'])
+def remove_log(log_id):
+
+    if not delete_log(log_id):
+        abort(404)
+
+    flash('로그를 삭제했습니다.', 'success')
+
+    return redirect(url_for('logs'))
 
 
 if __name__ == '__main__':

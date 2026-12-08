@@ -78,3 +78,18 @@ def update_log(log_id, ip_address, username,
 
     finally:
         conn.close()
+
+def delete_log(log_id):
+    conn = get_db_connection()
+
+    try:
+        cursor = conn.execute(
+            "DELETE FROM security_logs WHERE id = ?",
+            (log_id,)
+        )
+
+        conn.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        conn.close()
